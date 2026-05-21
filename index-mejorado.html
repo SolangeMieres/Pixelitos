@@ -1,0 +1,801 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pixelitos Academy: actividades creativas, STEM, robótica y misiones descargables para chicos." />
+  <title>Pixelitos Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #18223d;
+      --muted: #5d6680;
+      --paper: #fffdf8;
+      --panel: #ffffff;
+      --pink: #ff4fa0;
+      --pink-soft: #ffe1ef;
+      --blue: #2e9be8;
+      --yellow: #ffd84d;
+      --green: #48c56c;
+      --orange: #ff8a2a;
+      --line: rgba(24, 34, 61, .12);
+      --shadow: 0 20px 50px rgba(32, 43, 72, .12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(46, 155, 232, .06) 1px, transparent 1px),
+        linear-gradient(rgba(46, 155, 232, .06) 1px, transparent 1px),
+        var(--paper);
+      background-size: 42px 42px;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, .65);
+      background: rgba(255, 253, 248, .86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(24, 34, 61, .18);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(24, 34, 61, .22);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--pink), var(--orange));
+    }
+
+    .button-light {
+      background: #fff;
+      color: var(--pink);
+    }
+
+    .hero {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(255, 216, 77, .35), transparent 30%),
+        linear-gradient(135deg, #fff7fb 0%, #dff5ff 52%, #fff0db 100%);
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      min-height: calc(100vh - 72px);
+      margin: 0 auto;
+      padding: 52px 0 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      gap: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(72, 197, 108, .16);
+    }
+
+    h1 {
+      max-width: 740px;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .hero-note {
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .hero-art {
+      position: relative;
+      align-self: end;
+    }
+
+    .hero-card {
+      position: relative;
+      max-width: 430px;
+      margin-left: auto;
+      border: 8px solid rgba(255, 255, 255, .9);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+
+    .floating-icon {
+      position: absolute;
+      width: clamp(72px, 10vw, 112px);
+      filter: drop-shadow(0 12px 18px rgba(24, 34, 61, .16));
+    }
+
+    .floating-icon.star {
+      left: -18px;
+      top: 16%;
+      transform: rotate(-12deg);
+    }
+
+    .floating-icon.rocket {
+      right: -24px;
+      bottom: 14%;
+      transform: rotate(12deg);
+    }
+
+    .section {
+      padding: 82px 0;
+    }
+
+    .section-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--pink);
+      font-size: .88rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card,
+    .testimonial,
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 12px 32px rgba(32, 43, 72, .07);
+    }
+
+    .feature-card {
+      min-height: 250px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(32, 43, 72, .12);
+    }
+
+    .feature-card img {
+      width: 76px;
+      height: 76px;
+      margin-bottom: 16px;
+      object-fit: contain;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .mission-band {
+      background: linear-gradient(135deg, #e9f8ff, #fff6d8 55%, #ffe6f1);
+      border-block: 1px solid rgba(24, 34, 61, .08);
+    }
+
+    .mission-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 42px;
+    }
+
+    .mission-image {
+      width: min(390px, 100%);
+      border: 8px solid #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .steps span {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .offer {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .offer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+      align-items: center;
+      gap: 34px;
+    }
+
+    .offer h2,
+    .offer .section-kicker {
+      color: #fff;
+    }
+
+    .offer p {
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .price-box {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 18px;
+    }
+
+    .old-price {
+      color: rgba(255, 255, 255, .52);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: line-through;
+    }
+
+    .price {
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: .9;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+
+    .bonus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 30px;
+      list-style: none;
+    }
+
+    .bonus-list li {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .88);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .video-frame {
+      border: 8px solid rgba(255, 255, 255, .12);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0e1528;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, .22);
+    }
+
+    .video-frame video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .testimonial {
+      padding: 24px;
+    }
+
+    .stars {
+      margin-bottom: 12px;
+      color: #f6b800;
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-top: 18px;
+      color: var(--ink);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 22px;
+      cursor: pointer;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      display: grid;
+      place-items: center;
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-size: 1.3rem;
+    }
+
+    .faq-item[open] summary::after {
+      content: "-";
+    }
+
+    .faq-item p {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .site-footer {
+      padding: 34px 0;
+      background: #11182a;
+      color: rgba(255, 255, 255, .72);
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner,
+      .mission-layout,
+      .offer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        min-height: auto;
+      }
+
+      .hero-card {
+        margin-inline: auto;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-frame {
+        width: min(360px, 100%);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        min-height: 64px;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      .hero-inner,
+      .section-inner {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero-inner {
+        padding-top: 36px;
+      }
+
+      .hero-actions,
+      .button {
+        width: 100%;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .hero-card,
+      .mission-image,
+      .video-frame {
+        border-width: 6px;
+        border-radius: 20px;
+      }
+
+      .floating-icon {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Pixelitos Academy">
+        <img src="logo.png" alt="" />
+        <span>Pixelitos Academy</span>
+      </a>
+      <div class="nav-links">
+        <a href="#incluye">Incluye</a>
+        <a href="#misiones">Misiones</a>
+        <a href="#faq">FAQ</a>
+        <a class="button button-primary" href="#comprar">Ingresar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Para chicos de 4 a 12 años</p>
+          <h1>Aprender creando, jugando y explorando.</h1>
+          <p class="hero-copy">
+            Pixelitos Academy convierte robótica, creatividad y pensamiento STEM
+            en misiones simples para hacer en casa, sin depender de pantallas.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#comprar">Quiero ingresar</a>
+            <span class="hero-note">Acceso inmediato + materiales descargables</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <img class="floating-icon star" src="estrella.png" alt="" />
+          <div class="hero-card">
+            <img src="Bienvenido.png" alt="" />
+          </div>
+          <img class="floating-icon rocket" src="cohete.png" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="incluye">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Qué incluye</p>
+          <h2>Una caja de ideas para que cada actividad termine en algo hecho por ellos.</h2>
+          <p>
+            Actividades guiadas, imprimibles y desafíos cortos para crear con materiales cotidianos.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <img src="robot.png" alt="" />
+            <h3>Robótica inicial</h3>
+            <p>Proyectos simples para entender mecanismos, secuencias y causa-efecto.</p>
+          </article>
+
+          <article class="feature-card">
+            <img src="pintura.png" alt="" />
+            <h3>Arte y manualidades</h3>
+            <p>Consignas creativas para estimular imaginación, motricidad y autonomía.</p>
+          </article>
+
+          <article class="feature-card">
+            <img src="cofre.png" alt="" />
+            <h3>Misiones sorpresa</h3>
+            <p>Desafíos por niveles para mantener la curiosidad activa semana a semana.</p>
+          </article>
+
+          <article class="feature-card">
+            <img src="mano.png" alt="" />
+            <h3>Material descargable</h3>
+            <p>Guías listas para imprimir o mirar desde cualquier dispositivo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mission-band" id="misiones">
+      <div class="section-inner mission-layout">
+        <div class="mission-image">
+          <img src="ProxMisiones.png" alt="Robot Pixelitos junto a un cofre de misiones" />
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <p class="section-kicker">Método Pixelitos</p>
+            <h2>Misiones cortas, claras y con resultado visible.</h2>
+            <p>
+              Cada propuesta está pensada para que los chicos puedan avanzar de a pasos,
+              probar ideas y sentir orgullo por lo que construyen.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li><span>1</span><p>Reciben una consigna simple con objetivo concreto.</p></li>
+            <li><span>2</span><p>Exploran materiales, arman, prueban y ajustan.</p></li>
+            <li><span>3</span><p>Cierran la misión con una creación propia y compartible.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offer" id="comprar">
+      <div class="section-inner offer-layout">
+        <div>
+          <p class="section-kicker">Oferta especial</p>
+          <h2>Acceso completo a Pixelitos Academy.</h2>
+          <p>
+            Ideal para familias que quieren sumar actividades educativas, creativas
+            y fáciles de preparar en casa.
+          </p>
+
+          <div class="price-box" aria-label="Precio de oferta">
+            <span class="old-price">$29.999</span>
+            <span class="price">$12.999</span>
+          </div>
+
+          <ul class="bonus-list">
+            <li>Acceso inmediato</li>
+            <li>Bonus exclusivos</li>
+            <li>Actividades imprimibles</li>
+          </ul>
+
+          <a class="button button-light" href="https://wa.me/" target="_blank" rel="noreferrer">Comprar ahora</a>
+        </div>
+
+        <div class="video-frame" aria-label="Video de Pixelitos">
+          <video src="primer reel.mp4" controls playsinline poster="stem.png"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="testimonios-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Familias felices</p>
+          <h2 id="testimonios-title">Lo que dicen despues de probar las actividades.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p>"Mi hijo dejó la tablet y ahora vive haciendo proyectos."</p>
+            <strong>Sofi, Buenos Aires</strong>
+          </article>
+
+          <article class="testimonial">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p>"Muy fácil de usar y súper entretenido para hacer en familia."</p>
+            <strong>Carla, Córdoba</strong>
+          </article>
+
+          <article class="testimonial">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p>"Los materiales son hermosos y las actividades muy creativas."</p>
+            <strong>Juli, Rosario</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Dudas frecuentes</p>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Cómo recibo el material?</summary>
+          <p>Se envía automáticamente por email después de la compra.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Necesito materiales especiales?</summary>
+            <p>No. La mayoria de las actividades usan cosas que suelen estar en casa.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Para qué edades sirve?</summary>
+            <p>Está pensado para chicos y chicas de 4 a 12 años, con acompañamiento adulto según la edad.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Pixelitos Academy. Aprender tambien puede sentirse como jugar.</p>
+  </footer>
+</body>
+</html>
+
